@@ -1,0 +1,25 @@
+// --------------------- AIRTEL MONEY PAYMENT ---------------------
+
+app.post("/api/pay/airtel", async (req, res) => {
+  const { customerName, phone, amount, beatId } = req.body;
+
+  if (!phone || !amount || !beatId) {
+    return res.json({ success: false, message: "Missing payment data" });
+  }
+
+  try {
+    // Create a mock payment (real API will replace this later)
+    // For now this just returns success so we can test checkout
+
+    const paymentRef = "AT-" + Math.floor(Math.random() * 1000000000);
+
+    return res.json({
+      success: true,
+      message: "Airtel Money payment initialized",
+      paymentRef,
+    });
+  } catch (err) {
+    console.error("Airtel Error:", err);
+    return res.json({ success: false, message: "Payment failed" });
+  }
+});
